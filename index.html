@@ -1,0 +1,857 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     КАБЛУЧЕСТВО ∞ — DEEP MODULES v3.0
+     Вставить перед </body>
+     Модули: State · XP-Bar · SHE · Argue · Calculator · Diary
+             · Oracle · ShoesQuest · TimeLock · SecretFinale
+     ═══════════════════════════════════════════════════════════════ -->
+
+<style>
+/* ═══ Стили новых модулей ═══ */
+:root{--neon:#ff2e88;--gold2:#ffd93d}
+.kb-xpbar{position:fixed;top:80px;left:20px;z-index:8999;display:flex;flex-direction:column;gap:6px;max-width:220px;font-family:'Unbounded',sans-serif}
+.kb-xpbar-track{height:8px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden;border:1px solid var(--line)}
+.kb-xpbar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--neon),var(--gold2));transition:width .6s cubic-bezier(.22,1,.36,1);box-shadow:0 0 12px var(--neon)}
+.kb-xpbar-label{font-size:.65rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.kb-xpbar-rank{font-size:.85rem;color:var(--gold2);font-weight:900;letter-spacing:1px}
+@media(max-width:640px){.kb-xpbar{max-width:150px;top:70px;left:12px}}
+
+.kb-she{position:fixed;bottom:20px;right:20px;display:flex;align-items:flex-start;gap:.7rem;padding:.9rem 1.1rem .9rem 1rem;background:rgba(8,2,15,.92);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:20px 20px 20px 4px;max-width:300px;z-index:9997;opacity:0;transform:translateY(30px) scale(.9);transition:all .5s cubic-bezier(.34,1.56,.64,1);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.kb-she.show{opacity:1;transform:translateY(0) scale(1)}
+.kb-she.angry{border-color:#ff4444;box-shadow:0 10px 40px rgba(255,68,68,.4)}
+.kb-she.sad{border-color:#6b8cff}
+.kb-she.happy{border-color:var(--green);box-shadow:0 10px 40px rgba(52,217,126,.4)}
+.kb-she.longing{border-color:var(--neon)}
+.kb-she-av{font-size:2rem;flex-shrink:0;line-height:1}
+.kb-she-msg{font-size:.88rem;font-weight:600;line-height:1.4;color:var(--text)}
+@media(max-width:640px){.kb-she{max-width:240px;bottom:12px;right:12px;padding:.7rem .9rem}}
+
+.kb-shoe-hint{position:fixed;font-size:1.2rem;opacity:.08;cursor:pointer;z-index:8998;transition:all .3s;pointer-events:auto;filter:drop-shadow(0 0 6px var(--neon));user-select:none}
+.kb-shoe-hint:hover{opacity:1;transform:scale(1.5) rotate(0deg)!important}
+.kb-shoe-counter{position:fixed;bottom:80px;right:20px;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);padding:6px 12px;border-radius:100px;border:1px solid var(--line);font-family:'Unbounded',sans-serif;font-size:.7rem;color:var(--gold2);z-index:8997;letter-spacing:1px}
+
+.kb-toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.5);background:linear-gradient(135deg,var(--neon),var(--gold2));color:#000;padding:1rem 2rem;border-radius:100px;font-family:'Unbounded',sans-serif;font-weight:900;z-index:99999;opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none;font-size:.85rem;max-width:85vw;text-align:center}
+.kb-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+.kb-day-banner{position:fixed;top:0;left:50%;transform:translate(-50%,-100%);background:linear-gradient(135deg,var(--neon),var(--gold2));color:#000;padding:.5rem 1.2rem;font-family:'Unbounded',sans-serif;font-size:.7rem;font-weight:700;border-radius:0 0 14px 14px;z-index:8996;letter-spacing:1px;transition:transform .4s;max-width:92vw;text-align:center}
+.kb-day-banner.show{transform:translate(-50%,0)}
+
+.kb-panel{position:fixed;inset:0;background:rgba(8,2,15,.95);backdrop-filter:blur(20px);z-index:99995;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .4s;overflow-y:auto}
+.kb-panel.show{opacity:1;pointer-events:auto}
+.kb-panel-inner{max-width:560px;width:100%;background:linear-gradient(160deg,#1a0830,#0f0318);border:1px solid var(--gold2);border-radius:24px;padding:2rem;box-shadow:0 0 80px rgba(255,217,61,.3);position:relative;color:var(--text)}
+.kb-panel-close{position:absolute;top:12px;right:16px;background:none;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer;line-height:1}
+.kb-panel h3{font-family:'Unbounded',sans-serif;font-size:1.2rem;color:var(--gold2);margin-bottom:1.2rem;letter-spacing:1px}
+.kb-input,.kb-textarea{width:100%;padding:.8rem 1rem;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;color:var(--text);font-family:'Montserrat',sans-serif;font-size:.95rem;margin-bottom:.8rem;resize:vertical}
+.kb-input:focus,.kb-textarea:focus{outline:none;border-color:var(--neon)}
+.kb-btn{font-family:'Unbounded',sans-serif;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;padding:.85rem 1.6rem;background:linear-gradient(135deg,var(--neon),var(--purple));color:#fff;border:none;border-radius:100px;cursor:pointer;transition:transform .2s;box-shadow:0 4px 20px rgba(255,46,136,.4)}
+.kb-btn:hover{transform:scale(1.05)}
+.kb-btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);box-shadow:none}
+.kb-btn:disabled{opacity:.5;cursor:wait}
+
+/* Спор-симулятор */
+.kb-chat{max-height:340px;overflow-y:auto;padding:.8rem;background:rgba(0,0,0,.3);border-radius:14px;margin-bottom:1rem;display:flex;flex-direction:column;gap:.6rem}
+.kb-msg{padding:.7rem 1rem;border-radius:16px;font-size:.9rem;line-height:1.4;max-width:85%}
+.kb-msg.her{background:rgba(255,46,136,.15);border:1px solid rgba(255,46,136,.3);align-self:flex-start;border-bottom-left-radius:4px}
+.kb-msg.you{background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.3);align-self:flex-end;border-bottom-right-radius:4px}
+.kb-choices{display:flex;flex-direction:column;gap:.5rem}
+.kb-choice{padding:.7rem 1rem;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;color:var(--text);text-align:left;font-size:.85rem;cursor:pointer;transition:all .2s;font-family:'Montserrat',sans-serif;font-weight:600}
+.kb-choice:hover{border-color:var(--neon);background:rgba(255,46,136,.08);transform:translateX(6px)}
+
+/* Калькулятор */
+.kb-calc-result{margin-top:1rem;padding:1.2rem;background:rgba(255,46,136,.08);border:1px solid var(--neon);border-radius:14px;text-align:center;font-family:'Unbounded',sans-serif}
+.kb-calc-pct{font-size:2.4rem;font-weight:900;background:linear-gradient(180deg,var(--gold2),var(--neon));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.kb-calc-reason{font-size:.85rem;color:var(--muted);margin-top:.6rem;font-family:'Montserrat',sans-serif;font-weight:600}
+
+/* Дневник */
+.kb-diary-list{max-height:260px;overflow-y:auto;margin-bottom:1rem}
+.kb-diary-item{padding:.6rem .9rem;border-left:3px solid var(--neon);background:rgba(255,255,255,.03);margin-bottom:.5rem;border-radius:0 8px 8px 0;font-size:.85rem}
+.kb-diary-date{color:var(--gold2);font-size:.7rem;font-family:'Unbounded',sans-serif;letter-spacing:1px;margin-bottom:.2rem}
+
+/* Гадалка */
+.kb-card{width:220px;height:320px;perspective:1200px;margin:0 auto 1.2rem;cursor:pointer}
+.kb-card-inner{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.kb-card.flipped .kb-card-inner{transform:rotateY(180deg)}
+.kb-card-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.kb-card-front{background:linear-gradient(135deg,#2a0840,#1a0830);border:2px solid var(--gold2);font-size:5rem}
+.kb-card-back{background:linear-gradient(160deg,#1a0830,#0f0318);border:2px solid var(--neon);transform:rotateY(180deg);font-size:.85rem;line-height:1.5}
+.kb-card-back .kb-card-emoji{font-size:2.5rem;margin-bottom:.6rem}
+</style>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   МОДУЛЬ 1: ЕДИНОЕ СОСТОЯНИЕ (XP, ранги, ачивки)
+   ═══════════════════════════════════════════════════════════════ */
+const KB_STATE = (function(){
+  const KEY='kabluch_state_v3';
+  const RANKS=[
+    {at:0,   name:'Новичок'},
+    {at:100, name:'Ученик'},
+    {at:250, name:'Адепт'},
+    {at:500, name:'Послушник'},
+    {at:900, name:'Мастер компромисса'},
+    {at:1500,name:'Хранитель устава'},
+    {at:2500,name:'Гуру смирения'},
+    {at:4000,name:'Легенда каблучества'},
+    {at:6000,name:'∞ Абсолют'}
+  ];
+  let s;
+  try { s=JSON.parse(localStorage.getItem(KEY))||{}; } catch(e){ s={}; }
+  s={xp:s.xp||0,achievements:s.achievements||[],visits:s.visits||0,firstVisit:s.firstVisit||Date.now(),lastVisit:s.lastVisit||0,seen:s.seen||[],...s};
+
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){} }
+  function rank(){
+    let r=RANKS[0];
+    for (const x of RANKS) if (s.xp>=x.at) r=x;
+    const idx=RANKS.indexOf(r);
+    const next=RANKS[idx+1];
+    const prog=next?((s.xp-r.at)/(next.at-r.at))*100:100;
+    return {name:r.name, next:next?next.name:null, progress:Math.min(100,prog), level:idx+1};
+  }
+  function addXP(amount, reason){
+    if (!amount) return;
+    s.xp+=amount; save();
+    updateBar();
+    if (window.beep) try{ beep(880,'sine',.08,.05); }catch(e){}
+    if (reason) kbToast(`+${amount} XP · ${reason}`);
+  }
+  function updateBar(){
+    const fill=document.getElementById('kbXpFill');
+    const lbl=document.getElementById('kbXpLabel');
+    const rk=document.getElementById('kbXpRank');
+    if (!fill||!lbl||!rk) return;
+    const r=rank();
+    fill.style.width=r.progress+'%';
+    lbl.textContent=`${s.xp} XP${r.next?' · до '+r.next:''}`;
+    rk.textContent=`Ур. ${r.level} · ${r.name}`;
+  }
+  function unlock(id){
+    if (s.achievements.includes(id)) return false;
+    s.achievements.push(id); save();
+    if (typeof unlockAch==='function') try{ unlockAch(id); }catch(e){}
+    return true;
+  }
+  function visit(){
+    const now=Date.now();
+    const gap=now-s.lastVisit;
+    if (gap > 3*86400000) addXP(50,'возвращение');
+    else if (gap > 86400000) addXP(15,'новый день');
+    s.visits++; s.lastVisit=now; save();
+  }
+  // init
+  visit();
+  setTimeout(updateBar,100);
+  setInterval(updateBar,5000);
+  return {addXP, unlock, rank, state:()=>s, save};
+})();
+
+/* Тост (глобальный) */
+function kbToast(msg, ms=2200){
+  const t=document.createElement('div');
+  t.className='kb-toast';
+  t.textContent=msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),400);},ms);
+}
+
+/* XP-бар в UI */
+(function(){
+  const el=document.createElement('div');
+  el.className='kb-xpbar';
+  el.innerHTML=`<div class="kb-xpbar-rank" id="kbXpRank">Ур. 1 · Новичок</div>
+    <div class="kb-xpbar-track"><div class="kb-xpbar-fill" id="kbXpFill"></div></div>
+    <div class="kb-xpbar-label" id="kbXpLabel">0 XP</div>`;
+  document.body.appendChild(el);
+  setTimeout(()=>KB_STATE.addXP(0),200);
+})();
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   МОДУЛЬ 2: «ОНА» — живой компаньон с памятью
+   ═══════════════════════════════════════════════════════════════ */
+const KB_SHE = (function(){
+  const KEY='kabluch_she_v3';
+  const DAY=86400000;
+  let s;
+  try{ s=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ s={}; }
+  s={affection:s.affection??50,lastVisit:s.lastVisit||Date.now(),visits:s.visits||0,...s};
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){} }
+
+  function mood(){
+    const gap=Date.now()-s.lastVisit;
+    if (gap>7*DAY) return 'angry';
+    if (gap>3*DAY) return 'sad';
+    if (gap>1*DAY) return 'longing';
+    if (s.affection>75) return 'happy';
+    if (s.affection<25) return 'angry';
+    return 'neutral';
+  }
+
+  const lines={
+    angry:['Ты где был?','Я не злюсь. Я разочарована.','Хм. Явился.','Значит, вот как.'],
+    sad:['Ты давно не заходил...','Я скучала. Немного.','Привет. Всё хорошо?'],
+    longing:['Наконец-то.','Я ждала.','Я знала, что вернёшься.'],
+    happy:['Привет, солнце!','Как я рада тебя видеть!','Ты пришёл! 💖'],
+    neutral:['Привет.','О, ты.','Ну здравствуй.']
+  };
+
+  function say(text,m=null){
+    m=m||mood();
+    const el=document.createElement('div');
+    el.className='kb-she '+m;
+    el.innerHTML=`<div class="kb-she-av">👩</div><div class="kb-she-msg">${text}</div>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(()=>el.classList.add('show'));
+    setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),600);},6000);
+  }
+
+  function greet(){
+    const m=mood();
+    const pool=lines[m];
+    say(pool[Math.floor(Math.random()*pool.length)],m);
+    s.lastVisit=Date.now(); s.visits++;
+    if (m==='happy'||m==='longing') s.affection=Math.min(100,s.affection+2);
+    save();
+    if (m==='happy') KB_STATE.unlock('she_happy');
+    if (m==='angry'&&s.affection<20) KB_STATE.unlock('she_angry');
+  }
+
+  return {
+    greet,
+    say,
+    react:(d)=>{s.affection=Math.max(0,Math.min(100,s.affection+d));save();},
+    mood,
+    state:()=>s
+  };
+})();
+setTimeout(()=>{ try{ KB_SHE.greet(); }catch(e){} }, 3000);
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   МОДУЛЬ 3: МЕТА-КВЕСТ «100 ТУФЕЛЬ»
+   ═══════════════════════════════════════════════════════════════ */
+const KB_SHOES = (function(){
+  const KEY='kabluch_shoes_v3';
+  const TOTAL=100;
+  let found=[];
+  try{ found=JSON.parse(localStorage.getItem(KEY))||[]; }catch(e){ found=[]; }
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(found));}catch(e){} }
+  function rand(s){ return Math.sin(s)*10000%1; }
+
+  function createShoe(i){
+    if (found.includes(i)) return;
+    const el=document.createElement('div');
+    el.className='kb-shoe-hint';
+    el.textContent='👠';
+    el.style.top=(3+Math.abs(rand(i*7+13))*93)+'vh';
+    el.style.left=(2+Math.abs(rand(i*11+29))*95)+'vw';
+    el.style.fontSize=(0.9+Math.abs(rand(i*17+41))*1.1)+'rem';
+    el.style.transform=`rotate(${-40+rand(i*23+59)*80}deg)`;
+    el.addEventListener('click',()=>collect(i,el));
+    document.body.appendChild(el);
+  }
+
+  function collect(i,el){
+    if (found.includes(i)) return;
+    found.push(i); save();
+    if (window.beep) try{ beep(600+found.length*8,'sine',.12,.05); }catch(e){}
+    el.style.transform='scale(3) rotate(180deg)';
+    el.style.opacity='0';
+    setTimeout(()=>el.remove(),500);
+    KB_STATE.addXP(5);
+    updateCounter();
+
+    if (found.length===TOTAL){
+      KB_STATE.unlock('all_shoes');
+      KB_STATE.addXP(500,'100 туфель!');
+      if (window.cannonBurst) try{ cannonBurst(innerWidth/2,innerHeight/2,400,22); }catch(e){}
+      kbToast('👑 ВСЕ 100 ТУФЕЛЬ НАЙДЕНЫ!',4000);
+    } else if (found.length%10===0){
+      kbToast(`👠 ${found.length}/100 туфель`);
+    }
+  }
+
+  function updateCounter(){
+    let c=document.getElementById('kbShoeCounter');
+    if (!c){
+      c=document.createElement('div');
+      c.id='kbShoeCounter';
+      c.className='kb-shoe-counter';
+      document.body.appendChild(c);
+    }
+    c.textContent=`👠 ${found.length}/${TOTAL}`;
+  }
+
+  function init(){
+    updateCounter();
+    for (let i=0;i<TOTAL;i++){
+      if (Math.random()<0.6) setTimeout(()=>createShoe(i),Math.random()*10000);
+      else createShoe(i);
+    }
+  }
+  return {init, found:()=>found, total:TOTAL};
+})();
+setTimeout(()=>{ try{ KB_SHOES.init(); }catch(e){} }, 5000);
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   МОДУЛЬ 4: СПОР-СИМУЛЯТОР (чат с «ней»)
+   ═══════════════════════════════════════════════════════════════ */
+const KB_ARGUE = (function(){
+  const SCRIPT=[
+    {her:'Как прошёл день?', choices:[
+      {t:'Хорошо. Скучал по тебе.', score:2},
+      {t:'Нормально.', score:0},
+      {t:'Плохо. Хочу побыть один.', score:-2}
+    ]},
+    {her:'Ты меня вообще любишь?', choices:[
+      {t:'Больше жизни.', score:2},
+      {t:'Конечно.', score:0},
+      {t:'А что случилось?', score:-1}
+    ]},
+    {her:'Почему вчера не позвонил?', choices:[
+      {t:'Виноват. Исправлюсь, обещаю.', score:2},
+      {t:'Забыл. Извини.', score:-1},
+      {t:'Был занят.', score:-2}
+    ]},
+    {her:'Как тебе моя новая стрижка?', choices:[
+      {t:'Ты стала ещё прекраснее.', score:2},
+      {t:'Красиво.', score:1},
+      {t:'Нормально, вроде.', score:-2}
+    ]},
+    {her:'Мне кажется, я поправилась.', choices:[
+      {t:'Ты прекрасна всегда. Точка.', score:2},
+      {t:'Нет, что ты.', score:0},
+      {t:'Ну, немного есть.', score:-3}
+    ]},
+    {her:'Ты смотрел на ту девушку?', choices:[
+      {t:'Я смотрел только на тебя.', score:2},
+      {t:'Нет, показалось.', score:0},
+      {t:'А где? Не заметил.', score:-1}
+    ]},
+    {her:'Пошли в кино?', choices:[
+      {t:'Конечно, выбирай фильм.', score:2},
+      {t:'Давай.', score:0},
+      {t:'Устал. Может, дома?', score:-1}
+    ]},
+    {her:'Мама приедет на выходных.', choices:[
+      {t:'Отлично, я очень рад.', score:2},
+      {t:'Хорошо.', score:0},
+      {t:'Опять?', score:-2}
+    ]},
+    {her:'Ты меня слушаешь?', choices:[
+      {t:'Всегда. Каждое слово.', score:2},
+      {t:'Да, конечно.', score:0},
+      {t:'Что? А, да, слушаю.', score:-1}
+    ]},
+    {her:'Я хочу поговорить.', choices:[
+      {t:'Я весь внимание, любимая.', score:2},
+      {t:'Давай.', score:0},
+      {t:'Сейчас не лучшее время.', score:-2}
+    ]}
+  ];
+
+  let idx=0, score=0, active=false;
+
+  function open(){
+    if (active) return;
+    active=true;
+    idx=0; score=0;
+    showPanel();
+    next();
+  }
+
+  function showPanel(){
+    const p=document.createElement('div');
+    p.className='kb-panel show';
+    p.id='kbArguePanel';
+    p.innerHTML=`<div class="kb-panel-inner">
+      <button class="kb-panel-close" onclick="document.getElementById('kbArguePanel').classList.remove('show');document.getElementById('kbArguePanel').remove();KB_ARGUE.reset()">×</button>
+      <h3>💬 Спор-симулятор</h3>
+      <div class="kb-chat" id="kbChat"></div>
+      <div class="kb-choices" id="kbChoices"></div>
+    </div>`;
+    document.body.appendChild(p);
+  }
+
+  function reset(){ active=false; }
+
+  function addMsg(text,who){
+    const c=document.getElementById('kbChat');
+    if (!c) return;
+    const m=document.createElement('div');
+    m.className='kb-msg '+who;
+    m.textContent=text;
+    c.appendChild(m);
+    c.scrollTop=c.scrollHeight;
+  }
+
+  function next(){
+    if (idx>=SCRIPT.length) return finish();
+    const q=SCRIPT[idx];
+    addMsg(q.her,'her');
+    const ch=document.getElementById('kbChoices');
+    if (!ch) return;
+    ch.innerHTML='';
+    q.choices.forEach(opt=>{
+      const b=document.createElement('button');
+      b.className='kb-choice';
+      b.textContent=opt.t;
+      b.onclick=()=>choose(opt);
+      ch.appendChild(b);
+    });
+    if (window.beep) try{ beep(720,'sine',.06,.03); }catch(e){}
+  }
+
+  function choose(opt){
+    addMsg(opt.t,'you');
+    score+=opt.score;
+    if (opt.score<0 && window.SHE_react) window.SHE_react(-2);
+    if (window.beep) try{ beep(opt.score>0?880:320,opt.score>0?'sine':'sawtooth',.1,.05); }catch(e){}
+    idx++;
+    const ch=document.getElementById('kbChoices');
+    if (ch) ch.innerHTML='';
+    setTimeout(next,600);
+  }
+
+  function finish(){
+    const ch=document.getElementById('kbChoices');
+    if (!ch) return;
+    const max=SCRIPT.length*2;
+    const pct=Math.round(Math.max(0,score)/max*100);
+    let verdict, emoji;
+    if (pct>=90){ verdict='Идеальный диалог. Она довольна. Ты — Мастер компромисса.'; emoji='🏆'; KB_STATE.addXP(80,'идеальный диалог'); }
+    else if (pct>=60){ verdict='Хорошо. Есть куда расти. Она улыбается.'; emoji='😊'; KB_STATE.addXP(40,'хороший диалог'); }
+    else if (pct>=30){ verdict='Средне. Она задумалась. Подумай и ты.'; emoji='🤔'; KB_STATE.addXP(15,'средний диалог'); }
+    else { verdict='Плохо. Очень плохо. Она ушла. Ты не знал, что делать.'; emoji='💔'; KB_STATE.addXP(5,'плохой диалог'); }
+
+    // сохранить рекорд
+    try{
+      const KEY='kabluch_argue_record';
+      const prev=+localStorage.getItem(KEY)||0;
+      if (pct>prev) localStorage.setItem(KEY,pct);
+    }catch(e){}
+
+    ch.innerHTML=`<div style="text-align:center;padding:1rem">
+      <div style="font-size:3rem;margin-bottom:.6rem">${emoji}</div>
+      <div style="font-size:2rem;font-weight:900;background:linear-gradient(180deg,var(--gold2),var(--neon));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem">${pct}%</div>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:1rem">${verdict}</p>
+      <button class="kb-btn" onclick="document.getElementById('kbArguePanel').classList.remove('show');document.getElementById('kbArguePanel').remove();KB_ARGUE.reset()">Закрыть</button>
+    </div>`;
+  }
+
+  return { open, reset, isActive:()=>active };
+})();
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   МОДУЛЬ 5: КАЛЬКУЛЯТОР ПРАВОТЫ
+   ═══════════════════════════════════════════════════════════════ */
+const KB_CALC = (function(){
+  const REASONS=[
+    'эмоциональная незрелость','не учёл фазу луны','не был в её туфлях (буквально)',
+    'ты мужчина, этого достаточно','неверный тон голоса','нарушил закон №1',
+    'у неё был плохой день','просто так','ты не дослушал','не сказал «да, дорогая»',
+    'не заметил новую стрижку','сказал «ты поправилась»','опоздал на 5 минут',
+    'смотрел в телефон','забыл дату','сказал «успокойся»','не обнял утром'
+  ];
+  let tries=0;
+
+  function open(){
+    const p=document.createElement('div');
+    p.className='kb-panel show';
+    p.id='kbCalcPanel';
+    p.innerHTML=`<div class="kb-panel-inner">
+      <button class="kb-panel-close" onclick="document.getElementById('kbCalcPanel').classList.remove('show');document.getElementById('kbCalcPanel').remove()">×</button>
+      <h3>🧮 Калькулятор правоты</h3>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:1rem">Введи свой аргумент. Проверим.</p>
+      <input class="kb-input" id="kbCalcInput" placeholder="Например: 'Я был прав, потому что...'" />
+      <button class="kb-btn" id="kbCalcBtn" style="width:100%">Проверить</button>
+      <div id="kbCalcResult"></div>
+    </div>`;
+    document.body.appendChild(p);
+
+    const btn=document.getElementById('kbCalcBtn');
+    const inp=document.getElementById('kbCalcInput');
+    const res=document.getElementById('kbCalcResult');
+
+    function check(){
+      const v=(inp.value||'').trim();
+      if (!v){ kbToast('Введи аргумент!'); return; }
+      btn.disabled=true;
+      btn.textContent='Анализирую...';
+      res.innerHTML='';
+      tries++;
+      setTimeout(()=>{
+        const rightPct=Math.floor(Math.random()*15);
+        const herPct=100-rightPct;
+        const reason=REASONS[Math.floor(Math.random()*REASONS.length)];
+        res.innerHTML=`<div class="kb-calc-result">
+          <div class="kb-calc-pct">${herPct}%</div>
+          <div style="color:var(--gold2);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;margin-top:.4rem">Она права</div>
+          <div class="kb-calc-reason">Твоя правота: ${rightPct}%. Причина: ${reason}.</div>
+        </div>`;
+        btn.disabled=false;
+        btn.textContent='Попробовать другой';
+        inp.value='';
+        if (window.beep) try{ beep(320,'sawtooth',.15,.06); }catch(e){}
+        KB_STATE.addXP(2);
+        if (tries>=5){ KB_STATE.unlock('stubborn'); KB_STATE.addXP(20,'5 попыток'); }
+        if (tries>=10 && !KB_STATE.state().achievements.includes('hopeless')){
+          KB_STATE.unlock('hopeless'); kbToast('😅 Ты безнадёжен. Это комплимент.'); KB_STATE.addXP(30,'10 попыток');
+        }
+      },1500);
+    }
+    btn.onclick=check;
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+  }
+  return { open };
+})();
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   МОДУЛЬ 6: ДНЕВНИК ПРОВИННОСТЕЙ
+   ═══════════════════════════════════════════════════════════════ */
+const KB_DIARY = (function(){
+  const KEY='kabluch_diary';
+  let entries=[];
+  try{ entries=JSON.parse(localStorage.getItem(KEY))||[]; }catch(e){ entries=[]; }
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(entries.slice(-100)));}catch(e){} }
+
+  const PRESETS=['Опоздал','Не позвонил','Сказал «ты поправилась»','Не заметил стрижку','Смотрел на другую','Забыл про годовщину','Сказал «успокойся»','Не помог по дому'];
+
+  function open(){
+    const p=document.createElement('div');
+    p.className='kb-panel show';
+    p.id='kbDiaryPanel';
+    renderPanel(p);
+    document.body.appendChild(p);
+  }
+
+  function renderPanel(p){
+    p.innerHTML=`<div class="kb-panel-inner">
+      <button class="kb-panel-close" onclick="document.getElementById('kbDiaryPanel').classList.remove('show');document.getElementById('kbDiaryPanel').remove()">×</button>
+      <h3>📖 Дневник провинностей</h3>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:.8rem">Всего записей: <strong style="color:var(--gold2)">${entries.length}</strong></p>
+      <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem">
+        ${PRESETS.map(p=>`<button class="kb-btn ghost" data-preset="${p}" style="font-size:.65rem;padding:.4rem .8rem">${p}</button>`).join('')}
+      </div>
+      <textarea class="kb-textarea" id="kbDiaryText" rows="2" placeholder="Или опиши своими словами..."></textarea>
+      <button class="kb-btn" id="kbDiaryAdd" style="width:100%;margin-bottom:1rem">+ Признать вину</button>
+      <div class="kb-diary-list" id="kbDiaryList"></div>
+      <div style="display:flex;gap:.5rem">
+        <button class="kb-btn ghost" id="kbDiaryApologize" style="flex:1">🙏 Извиниться</button>
+        <button class="kb-btn ghost" id="kbDiaryExport" style="flex:1">⬇ Экспорт</button>
+      </div>
+    </div>`;
+    renderList();
+    bindEvents(p);
+  }
+
+  function renderList(){
+    const list=document.getElementById('kbDiaryList');
+    if (!list) return;
+    if (!entries.length){
+      list.innerHTML='<p style="color:var(--muted);font-size:.85rem;text-align:center;padding:1rem">Пока чисто. Но это ненадолго.</p>';
+      return;
+    }
+    list.innerHTML=entries.slice().reverse().slice(0,20).map(e=>`<div class="kb-diary-item">
+      <div class="kb-diary-date">${e.date}</div>${e.text}
+    </div>`).join('');
+  }
+
+  function bindEvents(p){
+    p.querySelectorAll('[data-preset]').forEach(b=>{
+      b.onclick=()=>{ document.getElementById('kbDiaryText').value=b.dataset.preset; };
+    });
+    document.getElementById('kbDiaryAdd').onclick=()=>{
+      const txt=document.getElementById('kbDiaryText').value.trim();
+      if (!txt){ kbToast('Что ты сделал?'); return; }
+      addEntry(txt);
+      document.getElementById('kbDiaryText').value='';
+      renderList();
+    };
+    document.getElementById('kbDiaryApologize').onclick=()=>{
+      const apologies=[
+        'Прости меня. Я был неправ. Ты всегда права.',
+        'Я не хотел. Правда. Я люблю тебя.',
+        'Давай забудем. Я дурак. Ты — всё.',
+        'Я понял. Осознал. Всё, что ты говорила — правда.',
+        'Прости. Ты — самое дорогое, что у меня есть.'
+      ];
+      const ap=apologies[Math.floor(Math.random()*apologies.length)];
+      if (window.say) try{ say(ap); }catch(e){}
+      kbToast('«'+ap+'»',3500);
+      if (window.beep) try{ beep(880,'sine',.15,.06); }catch(e){}
+      KB_STATE.addXP(3);
+      if (window.KB_SHE) KB_SHE.react(2);
+    };
+    document.getElementById('kbDiaryExport').onclick=()=>{
+      if (!entries.length){ kbToast('Пусто. Экспортировать нечего.'); return; }
+      const txt=entries.map(e=>`[${e.date}] ${e.text}`).join('\n');
+      const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='kabluch-diary.txt';
+      a.click();
+      KB_STATE.addXP(10,'экспорт');
+      kbToast('⬇ Дневник скачан');
+    };
+  }
+
+  function addEntry(text){
+    const date=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    entries.push({text,date});
+    save();
+    KB_STATE.addXP(1);
+    if (window.beep) try{ beep(660,'sine',.08,.04); }catch(e){}
+    if (window.KB_SHE) KB_SHE.react(-1);
+  }
+
+  return { open, addEntry };
+})();
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   МОДУЛЬ 7: ГАДАЛКА-ОРАКУЛ
+   ═══════════════════════════════════════════════════════════════ */
+const KB_ORACLE = (function(){
+  const CARDS=[
+    {e:'👠', t:'Она права. Прими это как факт.'},
+    {e:'💖', t:'Сегодня хороший день. Скажи ей, что любишь.'},
+    {e:'🌹', t:'Приготовь ужин. Не спорь. Просто приготовь.'},
+    {e:'🌙', t:'Вечером будет разговор. Просто слушай.'},
+    {e:'👑', t:'Ты не прав. Но она об этом скажет сама.'},
+    {e:'🔮', t:'Придёт момент истины. Ты будешь молчать. И это верно.'},
+    {e:'⚡', t:'Она проверит тебя. Ответ всегда один: «Да, дорогая».'},
+    {e:'🌸', t:'Нежный вечер. Не разрушай его своей правотой.'},
+    {e:'🔥', t:'Будь осторожен в словах. Особенно в «успокойся».'},
+    {e:'💎', t:'Она заслуживает лучшего. Начни с себя.'},
+    {e:'🎭', t:'Сегодня она играет. Не мешай. Поддайся.'},
+    {e:'∞', t:'Всегда. Она. Права. Всегда.'}
+  ];
+  let last=[];
+
+  function open(){
+    const p=document.createElement('div');
+    p.className='kb-panel show';
+    p.id='kbOraclePanel';
+    p.innerHTML=`<div class="kb-panel-inner">
+      <button class="kb-panel-close" onclick="document.getElementById('kbOraclePanel').classList.remove('show');document.getElementById('kbOraclePanel').remove()">×</button>
+      <h3>🔮 Оракул правоты</h3>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:1rem;text-align:center">Задай вопрос мысленно. Коснись карты.</p>
+      <div class="kb-card" id="kbCard">
+        <div class="kb-card-inner">
+          <div class="kb-card-face kb-card-front">👠</div>
+          <div class="kb-card-face kb-card-back" id="kbCardBack"></div>
+        </div>
+      </div>
+      <div style="text-align:center"><button class="kb-btn ghost" id="kbOracleAgain" style="display:none">Ещё раз</button></div>
+    </div>`;
+    document.body.appendChild(p);
+
+    const card=document.getElementById('kbCard');
+    const back=document.getElementById('kbCardBack');
+    const again=document.getElementById('kbOracleAgain');
+
+    function draw(){
+      card.classList.remove('flipped');
+      again.style.display='none';
+      let card;
+      do { card=CARDS[Math.floor(Math.random()*CARDS.length)]; } while (last.includes(card.t) && last.length<CARDS.length-1);
+      last.push(card.t); if (last.length>3) last.shift();
+      back.innerHTML=`<div class="kb-card-emoji">${card.e}</div><div>${card.t}</div>`;
+      setTimeout(()=>{
+        card_flip();
+        if (window.beep) try{ beep(980,'sine',.15,.05); }catch(e){}
+      },100);
+    }
+    function card_flip(){ card.classList.add('flipped'); setTimeout(()=>{ again.style.display='inline-block'; },800); }
+
+    card.onclick=()=>{ if (!card.classList.contains('flipped')) draw(); };
+    again.onclick=()=>{ card.classList.remove('flipped'); setTimeout(draw,300); KB_STATE.addXP(1); };
+  }
+  return { open };
+})();
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   МОДУЛЬ 8: TIME-LOCK + БАННЕР ДНЯ
+   ═══════════════════════════════════════════════════════════════ */
+const KB_TIME = (function(){
+  function isFridayNight(){ const n=new Date(); return n.getDay()===5&&n.getHours()>=21; }
+  function isLateNight(){ const h=new Date().getHours(); return h>=23||h<5; }
+  function isMorning(){ const h=new Date().getHours(); return h>=6&&h<11; }
+  function isWeekend(){ const d=new Date().getDay(); return d===0||d===6; }
+  function isFriday13(){ const n=new Date(); return n.getDay()===5&&n.getDate()===13; }
+  function isFullMoon(){
+    const known=new Date('2000-01-21T04:40:00').getTime();
+    const cycle=29.53059*86400000;
+    const phase=((Date.now()-known)%cycle)/cycle;
+    return phase<0.03||phase>0.97;
+  }
+  function active(){
+    const a=[];
+    if (isFridayNight()) a.push('friday_night');
+    if (isLateNight()) a.push('late_night');
+    if (isMorning()) a.push('morning');
+    if (isWeekend()) a.push('weekend');
+    if (isFriday13()) a.push('friday_13');
+    if (isFullMoon()) a.push('full_moon');
+    return a;
+  }
+  function apply(){
+    const list=active();
+    document.querySelectorAll('[data-timelock]').forEach(el=>{
+      const locks=el.dataset.timelock.split(',').map(s=>s.trim());
+      el.style.display=locks.some(l=>list.includes(l))?'':'none';
+    });
+    if (isLateNight()) KB_STATE.unlock('late_night');
+    if (isFridayNight()) KB_STATE.unlock('friday_night');
+    if (isFriday13()) KB_STATE.unlock('friday_13');
+    if (isFullMoon()) KB_STATE.unlock('full_moon');
+  }
+
+  const BANNERS={
+    0:'Воскресенье. Скажи ей, что любишь. Просто так.',
+    1:'Понедельник. Начало недели. Она уже недовольна.',
+    2:'Вторник. День компромиссов.',
+    3:'Среда. Середина. Ты всё ещё не прав.',
+    4:'Четверг. Держись. Чуть-чуть осталось.',
+    5:'Пятница. Не спорь сегодня. Пожалуйста.',
+    6:'Суббота. День, когда ты точно не прав.'
+  };
+
+  setTimeout(()=>apply(),500);
+  setInterval(apply,60000);
+
+  // Баннер дня
+  setTimeout(()=>{
+    const b=document.createElement('div');
+    b.className='kb-day-banner';
+    b.textContent=BANNERS[new Date().getDay()];
+    document.body.appendChild(b);
+    setTimeout(()=>b.classList.add('show'),800);
+    setTimeout(()=>{b.classList.remove('show');setTimeout(()=>b.remove(),500);},9000);
+  },1500);
+
+  return { active, apply };
+})();
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   МОДУЛЬ 9: UI — КНОПКИ ЗАПУСКА (плавающие)
+   ═══════════════════════════════════════════════════════════════ */
+(function(){
+  const BTNS=[
+    {icon:'💬',label:'Спор',fn:KB_ARGUE.open},
+    {icon:'🧮',label:'Калькулятор',fn:KB_CALC.open},
+    {icon:'📖',label:'Дневник',fn:KB_DIARY.open},
+    {icon:'🔮',label:'Гадалка',fn:KB_ORACLE.open}
+  ];
+  const wrap=document.createElement('div');
+  wrap.style.cssText='position:fixed;left:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.5rem;z-index:8995';
+  BTNS.forEach(b=>{
+    const btn=document.createElement('button');
+    btn.textContent=b.icon;
+    btn.title=b.label;
+    btn.style.cssText='width:48px;height:48px;border-radius:50%;background:var(--card);backdrop-filter:blur(20px);border:1px solid var(--line);font-size:1.3rem;cursor:pointer;transition:transform .2s;color:var(--text);display:flex;align-items:center;justify-content:center';
+    btn.onmouseenter=()=>btn.style.transform='scale(1.15)';
+    btn.onmouseleave=()=>btn.style.transform='';
+    btn.onclick=()=>{
+      try{ b.fn(); }catch(e){ console.warn(e); kbToast('Не открылось: '+b.label); }
+      if (window.beep) try{ beep(720,'sine',.06,.03); }catch(e){}
+    };
+    wrap.appendChild(btn);
+  });
+  document.body.appendChild(wrap);
+})();
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   МОДУЛЬ 10: СЕКРЕТНЫЙ ФИНАЛ
+   ═══════════════════════════════════════════════════════════════ */
+(function(){
+  // Проверка раз в 10 сек: если 12+ ачивок — открыть
+  setInterval(()=>{
+    const a=KB_STATE.state().achievements;
+    if (a.length>=12 && !a.includes('absolute')){
+      KB_STATE.unlock('absolute');
+      setTimeout(triggerFinale,500);
+    }
+  },10000);
+
+  function triggerFinale(){
+    const p=document.createElement('div');
+    p.className='kb-panel show';
+    p.style.background='radial-gradient(circle at center,rgba(255,217,61,.2),rgba(8,2,15,.98))';
+    p.innerHTML=`<div class="kb-panel-inner" style="text-align:center;border-color:var(--gold2);box-shadow:0 0 200px rgba(255,217,61,.8)">
+      <h3 style="font-size:1.8rem;margin-bottom:1rem">∞ АБСОЛЮТ ∞</h3>
+      <div style="font-size:5rem;margin:1rem 0">👑</div>
+      <p style="font-size:1rem;line-height:1.7;color:var(--text);margin-bottom:1.5rem">
+        Ты прошёл всё. Каждый квиз. Каждую туфлю.<br>
+        Каждое испытание. Каждое время суток.<br><br>
+        <strong style="color:var(--gold2)">Теперь ты знаешь.</strong><br>
+        Она была права.<br>С самого начала.<br><br>
+        <em style="color:var(--neon)">Особенно когда ты думал, что нет.</em>
+      </p>
+      <p style="font-family:'Unbounded',sans-serif;font-size:.75rem;color:var(--muted);letter-spacing:3px;margin-bottom:1.5rem">
+        АЧИВОК: ${KB_STATE.state().achievements.length} · XP: ${KB_STATE.state().xp}
+      </p>
+      <button class="kb-btn" onclick="this.closest('.kb-panel').remove()" style="font-size:.9rem;padding:1rem 2.5rem">Принять</button>
+    </div>`;
+    document.body.appendChild(p);
+    if (window.cannonBurst) try{
+      for (let i=0;i<8;i++) setTimeout(()=>cannonBurst(Math.random()*innerWidth,Math.random()*innerHeight,80,18),i*200);
+    }catch(e){}
+    if (window.say) try{ say('Ты дошёл до конца. Теперь ты знаешь. Она всегда права.'); }catch(e){}
+  }
+})();
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   МОДУЛЬ 11: ИНТЕГРАЦИЯ С СУЩЕСТВУЮЩИМ САЙТОМ
+   ═══════════════════════════════════════════════════════════════ */
+(function(){
+  // XP за «Я ПРАВ»
+  const brb=document.getElementById('bigRightBtn');
+  if (brb) brb.addEventListener('click',()=>{
+    KB_STATE.addXP(1);
+    if (window.KB_SHE) KB_SHE.react(-1);
+  });
+  // XP за присягу
+  const pb=document.getElementById('pledgeBtn');
+  if (pb) pb.addEventListener('click',()=>{
+    KB_STATE.addXP(100,'присяга');
+    if (window.KB_SHE) KB_SHE.react(20);
+    KB_STATE.unlock('pledge_v3');
+  });
+  // XP за голос
+  const vb=document.getElementById('voiceBtn');
+  if (vb) vb.addEventListener('click',()=>{
+    KB_STATE.addXP(10,'голос');
+    if (window.KB_SHE) KB_SHE.react(5);
+  });
+  // XP за квиз (подключаемся к существующему)
+  const origUnlock = window.unlockAch;
+  window.unlockAch = function(id){
+    if (origUnlock) try{ origUnlock(id); }catch(e){}
+    if (id==='quiz_master'){ KB_STATE.addXP(50,'экзамен'); }
+    if (id==='pledge'){ KB_STATE.addXP(100,'присяга'); }
+    if (id==='game_100'){ KB_STATE.addXP(30,'игра'); }
+  };
+
+  console.log('%c👑 KABLUCH ∞ v3.0 · ' + KB_STATE.state().xp + ' XP · ' + KB_STATE.state().achievements.length + ' ачивок', 'color:#ffd93d;font-weight:900');
+})();
+</script>
+
+<!-- ═══ END DEEP MODULES ═══ -->
